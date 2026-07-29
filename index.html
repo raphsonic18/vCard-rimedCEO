@@ -24,14 +24,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>CEO — RIMED</title>
+<title>CTO — RIMED</title>
 <meta name="description" content="Carte de visite digitale — Prénom Nom, Poste occupé chez RIMED. Vente et maintenance d'équipements médicaux, industriels et consommables.">
 
 <!-- Aperçu WhatsApp / réseaux sociaux : à adapter avec votre URL réelle une fois en ligne -->
-<meta property="og:title" content="CEO — RIMED">
+<meta property="og:title" content="CTO — RIMED">
 <meta property="og:description" content="Vente et maintenance d'équipements médicaux, industriels et consommables. Contactez-moi directement.">
-<meta property="og:image" content="https://rimed-dg.vercel.app/apercu-logo.png">
-<meta property="og:url" content="https://rimed-dg.vercel.app/">
+<meta property="og:image" content="https://rimed-cto.vercel.app/apercu-logo.png">
+<meta property="og:url" content="https://rimed-cto.vercel.app/">
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B2749">
@@ -415,6 +415,16 @@
       <span class="label">
         <span class="title">LinkedIn</span>
         <span class="detail" id="displayLinkedin">linkedin.com/in/votre-profil</span>
+      </span>
+    </a>
+
+    <a class="action reveal" id="btnAddress" href="#" target="_blank" rel="noopener" aria-label="Voir l'adresse sur la carte">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </span>
+      <span class="label">
+        <span class="title">Localisation</span>
+        <span class="detail" id="displayAddress">12 Rue Exemple, Casablanca 20000, Maroc</span>
       </span>
     </a>
   </div>
@@ -2778,22 +2788,24 @@ var qrcode = function() {
    sont générés automatiquement à partir de cet objet.
    ============================================================ */
 const CONFIG = {
-  firstName: "Arsene Candide",
-  lastName: "PARAISO",
-  jobTitle: "Directeur Général",
+  firstName: "Serge Anougba",
+  lastName: "SOH",
+  jobTitle: "Tech & Sales Manager",
   company: "RIMED",
   // Téléphone au format international, sans espaces, pour les liens tel:/wa.me
-  phoneIntl: "+2250707844755",
+  phoneIntl: "+2250747997664",
   // Version affichée à l'écran
-  phoneDisplay: "+225 07 07 84 47 55",
+  phoneDisplay: "+225 07 47 99 76 64",
   // Numéro WhatsApp sans "+" ni espaces (format attendu par wa.me)
-  whatsappNumber: "2250707844755",
+  whatsappNumber: "2250747997664",
   whatsappMessage: "Bonjour, j'ai récupéré votre contact via votre carte de visite digitale.",
-  email: "arsene.paraiso@rimedci.com",
+  email: "serge.soh@rimedci.com",
   website: "https://www.rimedci.com",
   websiteDisplay: "rimedci.com",
-  linkedin: "https://www.linkedin.com/in/candide-arsène-paraiso-bb4042278/",
-  linkedinDisplay: "linkedin.com/in/candide-arsène-paraiso-bb4042278/"
+  linkedin: "https://www.linkedin.com/in/serge-soh-94172b47/",
+  linkedinDisplay: "linkedin.com/in/serge-soh-94172b47/",
+  // Adresse affichée sur la carte et utilisée pour le bouton "Localisation"
+  address: "Cocody angre 9e tranche, Star 14, Abidjan, Côte d'Ivoire"
 };
 
 const fullName = `${CONFIG.firstName} ${CONFIG.lastName}`;
@@ -2806,6 +2818,7 @@ document.getElementById('displayPhone').textContent = CONFIG.phoneDisplay;
 document.getElementById('displayEmail').textContent = CONFIG.email;
 document.getElementById('displaySite').textContent = CONFIG.websiteDisplay;
 document.getElementById('displayLinkedin').textContent = CONFIG.linkedinDisplay;
+document.getElementById('displayAddress').textContent = CONFIG.address;
 document.title = `${fullName} — ${CONFIG.company}`;
 
 document.getElementById('btnCall').href = `tel:${CONFIG.phoneIntl}`;
@@ -2813,6 +2826,7 @@ document.getElementById('btnWhatsapp').href = `https://wa.me/${CONFIG.whatsappNu
 document.getElementById('btnEmail').href = `mailto:${CONFIG.email}`;
 document.getElementById('btnSite').href = CONFIG.website;
 document.getElementById('btnLinkedin').href = CONFIG.linkedin;
+document.getElementById('btnAddress').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.address)}`;
 
 // ---- Génération et téléchargement du fichier .vcf (aucun serveur requis) ----
 function buildVCard(cfg){
@@ -2827,6 +2841,7 @@ function buildVCard(cfg){
     `EMAIL;TYPE=INTERNET:${cfg.email}`,
     `URL:${cfg.website}`,
     `URL;TYPE=LinkedIn:${cfg.linkedin}`,
+    `ADR;TYPE=WORK:;;${cfg.address};;;;`,
     "END:VCARD"
   ];
   return lines.join("\r\n");
